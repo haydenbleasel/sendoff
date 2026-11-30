@@ -137,7 +137,6 @@ const renderImage = (node: Image) => (
 );
 
 const renderInline = (nodes: PhrasingContent[], theme: Theme): ReactNode[] =>
-  // eslint-disable-next-line no-use-before-define -- mutually recursive with renderPhrasing
   nodes.map((node) => renderPhrasing(node, theme));
 
 const renderPhrasing = (node: PhrasingContent, theme: Theme): ReactNode => {
@@ -285,7 +284,6 @@ const renderListItem = (node: ListItem, theme: Theme, spread: boolean) => (
         );
       }
 
-      // eslint-disable-next-line no-use-before-define -- lists nest blocks
       return renderBlock(child, theme, { ...placement, first: true });
     })}
   </li>
@@ -327,7 +325,6 @@ const renderBlockquote = (
         style={{ borderLeft: `3px solid ${light.border}`, paddingLeft: 16 }}
       >
         <blockquote style={{ margin: 0 }}>
-          {/* eslint-disable-next-line no-use-before-define -- blockquotes nest blocks */}
           {renderBlocks(node.children, theme)}
         </blockquote>
       </Column>
@@ -425,7 +422,6 @@ const renderCallout = (
               {renderInline(first.children, theme)}
             </Text>
           ) : null}
-          {/* eslint-disable-next-line no-use-before-define -- callouts nest blocks */}
           {renderBlocks(body, theme)}
         </Column>
       </Row>

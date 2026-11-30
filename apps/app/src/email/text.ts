@@ -56,7 +56,6 @@ const underline = (value: string, character: string): string =>
   `${value}\n${character.repeat([...value].length)}`;
 
 const listItem = (node: ListItem, marker: string): string => {
-  // eslint-disable-next-line no-use-before-define -- list items nest blocks
   const body = blocks(node.children);
   const [first = "", ...rest] = body.split("\n");
   const continuation = " ".repeat(marker.length + 1);
@@ -95,7 +94,6 @@ const block = (node: RootContent): string => {
     }
 
     case "blockquote": {
-      // eslint-disable-next-line no-use-before-define -- blockquotes nest blocks
       return indent(blocks(node.children), "> ");
     }
 
@@ -112,7 +110,6 @@ const block = (node: RootContent): string => {
     }
 
     case "containerDirective": {
-      // eslint-disable-next-line no-use-before-define -- callouts nest blocks
       return blocks(node.children);
     }
 
