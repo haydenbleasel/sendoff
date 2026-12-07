@@ -72,6 +72,7 @@ CI runs on every pull request and push to `main`:
 - **Database:** after changing `src/db/schema.ts`, run `bun run db:generate` in `apps/app` and commit the new migration. Apply it locally with `bun run db:migrate`.
 - **Worker config:** after changing `apps/app/wrangler.jsonc`, run `bun run typegen` in `apps/app`. `bun run types` fails if `worker-configuration.d.ts` is stale.
 - **Email layout:** check the change at `/preview/sample` in light and dark mode, and run `bun run bench` in `apps/app` to make sure rendering stays inside the Workers CPU limit.
+- **Anything people see or use:** follow the checks in [ACCESSIBILITY.md](../ACCESSIBILITY.md#contributor-expectations), and say in the pull request how you checked it.
 - **MCP tools and the REST API:** update the reference pages in `apps/web/docs/reference/` along with the code.
 - **Setup:** never run `bun run setup` against someone else's Cloudflare or AWS accounts. Test the pure parts, and run the real thing against accounts of your own.
 - **`create-sendoff`:** its tests (`packages/create-sendoff/__tests__`) run with `bun test` and must cover every line and function; `bunfig.toml` sets the threshold, and only `src/index.ts`, which wires `main()` to the real process, is left out. Pass fakes to `main()` rather than touching real accounts. To try it end to end, use `--repo <path>` pointing at a local repo whose `setup` script is harmless, like `echo`.

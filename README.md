@@ -96,7 +96,7 @@ Open `http://localhost:8787/preview/sample` to see the email layout with sample 
 
 ## Contributing
 
-Bug reports, fixes and docs improvements are welcome. Read the [contributing guide](.github/CONTRIBUTING.md) first, and please report security issues [privately](.github/SECURITY.md).
+Bug reports, fixes and docs improvements are welcome. Read the [contributing guide](.github/CONTRIBUTING.md) first, and please report security issues [privately](.github/SECURITY.md). [ACCESSIBILITY.md](ACCESSIBILITY.md) covers what we aim for and how to report a barrier.
 
 ## License
 
